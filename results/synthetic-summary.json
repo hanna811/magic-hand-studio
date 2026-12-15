@@ -1,0 +1,56 @@
+{
+  "source": "synthetic_trace",
+  "seed": 20261215,
+  "scenarios": 120,
+  "note": "Synthetic traces; not camera accuracy or real-world performance",
+  "result": [
+    {
+      "group": "A",
+      "trials": 120,
+      "success": 60,
+      "intended": 60,
+      "successRate": 1,
+      "falseTriggers": 60,
+      "nonIntent": 60,
+      "falseRate": 1,
+      "extraEvents": 892,
+      "meanLatency": 0
+    },
+    {
+      "group": "B",
+      "trials": 120,
+      "success": 28,
+      "intended": 60,
+      "successRate": 0.4666666666666667,
+      "falseTriggers": 24,
+      "nonIntent": 60,
+      "falseRate": 0.4,
+      "extraEvents": 377,
+      "meanLatency": 0
+    },
+    {
+      "group": "C",
+      "trials": 120,
+      "success": 18,
+      "intended": 60,
+      "successRate": 0.3,
+      "falseTriggers": 11,
+      "nonIntent": 60,
+      "falseRate": 0.18333333333333332,
+      "extraEvents": 11,
+      "meanLatency": 350
+    },
+    {
+      "group": "D",
+      "trials": 120,
+      "success": 18,
+      "intended": 60,
+      "successRate": 0.3,
+      "falseTriggers": 3,
+      "nonIntent": 60,
+      "falseRate": 0.05,
+      "extraEvents": 3,
+      "meanLatency": 350
+    }
+  ]
+}
