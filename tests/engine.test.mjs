@@ -1,4 +1,4 @@
-import {test} from 'node:test';import assert from 'node:assert/strict';import {GestureGate,configs,pinchRatio,summarize,csv} from '../src/engine.mjs';
+import {test} from 'node:test';import assert from 'node:assert/strict';import {GestureGate,configs,demoConfig,pinchRatio,summarize,csv} from '../src/engine.mjs';
 test('A immediate trigger',()=>assert.equal(new GestureGate(configs.A).step('Thumb_Up',.5,0).type,'command'));
 test('B rejects low confidence',()=>assert.equal(new GestureGate(configs.B).step('Thumb_Up',.79,0),null));
 test('C rejects brief gesture',()=>{const g=new GestureGate(configs.C);assert.equal(g.step('Thumb_Up',.95,0),null);assert.equal(g.step('Thumb_Up',.95,200),null);assert.equal(g.step('None',1,300),null);});
@@ -7,3 +7,6 @@ test('D activation then command then lock',()=>{const g=new GestureGate(configs.
 test('no hand resets hold timer',()=>{const g=new GestureGate(configs.C);g.step('Thumb_Up',.95,0);g.step('None',1,200);g.step('Thumb_Up',.95,300);assert.equal(g.step('Thumb_Up',.95,500),null);assert.equal(g.step('Thumb_Up',.95,650).type,'command');});
 test('pinch normalized by hand size',()=>{const p=Array.from({length:21},()=>({x:0,y:0,z:0}));p[9].x=1;p[8].x=.2;assert.ok(Math.abs(pinchRatio(p)-.2)<1e-9);assert.equal(pinchRatio(null),Infinity);});
 test('summary and CSV',()=>{const rows=[{intended:true,correct:true,events:1,latency:350},{intended:false,correct:false,events:1,latency:null}];const s=summarize(rows);assert.equal(s.successRate,1);assert.equal(s.falseRate,1);assert.equal(s.meanLatency,350);assert.ok(csv(rows).includes('"350"'));});
+
+test('demo manual activation enables command at lower confidence',()=>{const g=new GestureGate(demoConfig);assert.equal(g.active,false);g.setActive(true);assert.equal(g.step('Thumb_Up',.7,0),null);assert.equal(g.step('Thumb_Up',.7,200).type,'command');g.setActive(false);g.step('Thumb_Up',.9,1000);assert.equal(g.step('Thumb_Up',.9,1200),null);});
+test('demo open palm activates without changing experiment D',()=>{const g=new GestureGate(demoConfig);g.step('Open_Palm',.7,0);assert.equal(g.step('Open_Palm',.7,200).type,'activate');const d=new GestureGate(configs.D);d.step('Open_Palm',.7,0);assert.equal(d.step('Open_Palm',.7,500),null);assert.equal(d.active,false);});

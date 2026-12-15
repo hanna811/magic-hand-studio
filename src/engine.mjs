@@ -1,9 +1,11 @@
 export const gestures={Open_Palm:'张开手掌',Closed_Fist:'握拳',Thumb_Up:'竖拇指',Thumb_Down:'倒拇指',Victory:'剪刀手',Pointing_Up:'食指向上',ILoveYou:'爱心手势',None:'无指令'};
 export const commands=new Set(['Thumb_Up','Thumb_Down','Victory','Closed_Fist','Pointing_Up','ILoveYou','Open_Palm']);
 export const configs={A:{threshold:0,hold:0,cooldown:0,latch:false,activation:false},B:{threshold:.8,hold:0,cooldown:0,latch:false,activation:false},C:{threshold:.8,hold:350,cooldown:650,latch:true,activation:false},D:{threshold:.8,hold:350,cooldown:650,latch:true,activation:true}};
+export const demoConfig={...configs.D,threshold:.65,hold:200,cooldown:500};
 export class GestureGate {
  constructor(config=configs.D){this.config={...config};this.reset();}
  reset(){this.active=!this.config.activation;this.candidate=null;this.since=0;this.last=-Infinity;this.latched=null;}
+ setActive(active){this.reset();this.active=Boolean(active);}
  step(label,score,t){const c=this.config; if(!commands.has(label)||score<c.threshold){this.candidate=null;this.latched=null;return null;} if(label!==this.candidate){this.candidate=label;this.since=t;this.latched=null;} if(t-this.since<c.hold || t-this.last<c.cooldown || (c.latch&&this.latched===label))return null;
  if(c.activation&&label==='Open_Palm'){this.active=true;this.last=t;this.latched=label;return {type:'activate',label,t};}
  if(c.activation&&label==='Closed_Fist'){this.active=false;this.last=t;this.latched=label;return {type:'lock',label,t};}
