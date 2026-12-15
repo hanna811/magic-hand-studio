@@ -1,4 +1,4 @@
-export const gestures={Open_Palm:'张开手掌',Closed_Fist:'握拳',Thumb_Up:'竖拇指',Thumb_Down:'倒拇指',Victory:'剪刀手',Pointing_Up:'食指向上',ILoveYou:'爱心手势',None:'无指令'};
+export const gestures={Open_Palm:'张开手掌',Closed_Fist:'握拳',Thumb_Up:'竖拇指',Thumb_Down:'倒拇指',Victory:'剪刀手',Pointing_Up:'食指向上',ILoveYou:'我爱你手势（可选）',None:'无指令'};
 export const commands=new Set(['Thumb_Up','Thumb_Down','Victory','Closed_Fist','Pointing_Up','ILoveYou','Open_Palm']);
 export const configs={A:{threshold:0,hold:0,cooldown:0,latch:false,activation:false},B:{threshold:.8,hold:0,cooldown:0,latch:false,activation:false},C:{threshold:.8,hold:350,cooldown:650,latch:true,activation:false},D:{threshold:.8,hold:350,cooldown:650,latch:true,activation:true}};
 export const demoConfig={...configs.D,threshold:.65,hold:200,cooldown:500};
