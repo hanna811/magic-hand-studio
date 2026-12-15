@@ -2,3 +2,6 @@
 node_modules/
 __pycache__/
 magic-hand-camera-trials.csv
+
+magic-hand-research-*.json
+magic-hand-research-*.csv
